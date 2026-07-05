@@ -103,23 +103,17 @@ router.post("/transfer", auth, async (req, res) => {
             })
         };
 
-        await receiverAccount.updateOne({
-            userId: receiver._id
-        }, {
-            $inc: {
-                balance: amount
-            }
+        await Account.updateOne(
+            { userId: receiver._id },
+            { $inc: { balance: amount } },
+            { session }
+        );
 
-        },{session});
-
-        await senderAccount.updateOne({
-            userId: sender._id
-        }, {
-            $inc: {
-                balance: -amount
-            }
-
-        },{session});
+        await Account.updateOne(
+            { userId: sender._id },
+            { $inc: { balance: -amount } },
+            { session }
+        );
 
 
         await session.commitTransaction();
