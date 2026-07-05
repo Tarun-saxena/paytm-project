@@ -1,6 +1,7 @@
-const mongoose = require("mongoose");
+import  mongoose from "mongoose";
 
 const dbUrl = process.env.DATABASE_URL;
+console.log(dbUrl);
 
 mongoose
   .connect(dbUrl)
@@ -31,8 +32,22 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-const User = mongoose.model("User", userSchema);
+const accountSchema= new mongoose.Schema({
+    userId:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
+        required:true,
+        unique:true
+        
+    },
+    balance:{
+        type:Number,
+        required:true
+    }
 
-module.exports = {
-  User,
-};
+});
+
+const User = mongoose.model("User", userSchema);
+const Account=mongoose.model("Account",accountSchema);
+
+export  {User ,Account};
