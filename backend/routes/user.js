@@ -177,6 +177,47 @@ router.put("/", auth,async (req, res) => {
     }
 
 
-})
+});
+
+router.get("/all",auth,async(req,res)=>{
+    try{
+        const response=await User.find({
+            username:{$ne :req.username}
+        }).select("username firstName lastName");
+
+        return res.status(200).json({
+            users:response,
+        })
+
+
+    } catch(e){
+        return res.status(400).json({
+            message: "error while fetching users",
+            error: e
+        })
+
+    };
+
+});
+
+
+router.get("/me",auth,async(req,res)=>{
+    try{
+        const user = await User.findOne({
+        username: req.username
+    }).select("username firstName lastName");
+
+    return res.json(user);
+    } catch(e){
+        return res.status(400).json({
+            message: "error while fetching users",
+            error: e
+        })
+
+    };
+
+});
+
+
 
 export default router;
